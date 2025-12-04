@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <title>Agregar Usuario</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/styles2.css') }}">
+    </head>
+    <body>
+        <h2>Agregar Usuario</h2>
+
+        <form method="POST">
+            Nombre: <input type="text" name="nombre"><br><br>
+            Apellido: <input type="text" name="apellido"><br><br>
+            Teléfono: <input type="text" name="telefono"><br><br>
+            Email: <input type="text" name="email"><br><br>
+            Usuario: <input type="text" name="usuario"><br><br>
+            Contraseña: <input type="password" name="password"><br><br>
+
+            Rol:
+            <select name="rol_id">
+                {% for r in roles %}
+                    <option value="{{ r.rol_id }}">{{ r.nombre }}</option>
+                {% endfor %}
+            </select>
+            <br><br>
+
+            Puesto:
+            <select name="puesto_id">
+                {% for p in puestos %}
+                    <option value="{{ p.puesto_id }}">{{ p.puesto }}</option>
+                {% endfor %}
+            </select>
+            <br><br>
+
+            <button type="submit" class="btn btn-primary">Guardar</button>
+            <a href="{{ url_for('usuarios') }}" class="btn btn-cancel">Cancelar</a>
+        </form>
+
+    </body>
+</html>

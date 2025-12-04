@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Usuarios</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles2.css') }}">
+</head>
+<body>
+
+    <h2>Usuarios</h2>
+
+    <a class="btn btn-primary" href="{{ url_for('agregar_usuario') }}">Agregar Usuario</a>
+    <a class="btn btn-cancel" href="{{ url_for('logout') }}">Cerrar Sesión</a>
+
+    <table class="tabla">
+        <thead>
+            <tr>
+                <th>No.</th>
+                <th>Nombre</th>
+                <th>Apellido</th>
+                <th>Rol</th>
+                <th>Correo</th>
+                <th>Teléfono</th>
+                <th>Procesos</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for u in usuarios %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ u.nombre }}</td>
+                <td>{{ u.apellido }}</td>
+                <td>{{ u.rol }}</td>
+                <td>{{ u.email }}</td>
+                <td>{{ u.telefono }}</td>
+                <td>
+                    <a class="btn btn-primary" href="{{ url_for('editar_usuario', usuario_id=u.usuario_id) }}">Editar</a>
+                    <a class="btn btn-danger" href="{{ url_for('eliminar_usuario', usuario_id=u.usuario_id) }}">Eliminar</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+
+    </table>
+
+</body>
+</html>

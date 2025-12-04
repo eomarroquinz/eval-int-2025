@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <title>Módulo en mantenimiento</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/styles2.css') }}">
+    </head>
+    <body>
+        <h1>Módulo en mantenimiento</h1>
+        <p>Esta sección está en mantenimiento. </p>
+
+        <p>
+            Usuario logueado: {{ session.username }} (Rol: {{ session.role }})
+        </p>
+
+        <a href="{{ url_for('logout') }}" class="btn btn-primary">Cerrar sesión</a>
+    </body>
+</html>

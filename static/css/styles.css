@@ -1,0 +1,43 @@
+/* Estilo general de botones */
+.btn {
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+    text-decoration: none;
+    display: inline-block;
+    margin-right: 10px;
+}
+
+/* Botón azul primario (Guardar, Aceptar) */
+.btn-primary {
+    background-color: #00288c;
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #001f6a;
+}
+
+/* Botón cancelar (outline azul) */
+.btn-cancel {
+    background-color: white;
+    color: #00288c;
+    border: 2px solid #00288c;
+}
+
+.btn-cancel:hover {
+    background-color: #e8edff;
+}
+
+/* Botón eliminar (rojo) */
+.btn-danger {
+    background-color: #c62828;
+    color: white;
+}
+
+.btn-danger:hover {
+    background-color: #8e1c1c;
+}

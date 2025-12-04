@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <title>Eliminar Usuario</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/styles2.css') }}">
+    </head>
+    <body>
+        <h2>¿Seguro que deseas eliminar este usuario?</h2>
+
+        <p><strong>{{ u.nombre }} {{ u.apellido }}</strong></p>
+
+        <form method="POST">
+            <button type="submit" class="btn btn-danger">Sí, eliminar</button>
+            <a href="{{ url_for('usuarios') }}" class="btn btn-cancel">Cancelar</a>
+        </form>
+    </body>
+</html>
